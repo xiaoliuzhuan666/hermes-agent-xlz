@@ -1,0 +1,13 @@
+{
+  "name": "hermes-ingestion",
+  "label": "Ingestion",
+  "description": "XLZ_OS data intelligence view adapted to Hermes tool activity, source mix, sessions, and log alerts.",
+  "icon": "Globe",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/hermes-ingestion",
+    "position": "after:hermes-learning"
+  },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

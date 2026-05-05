@@ -1,0 +1,13 @@
+{
+  "name": "hermes-learning",
+  "label": "Learning",
+  "description": "XLZ_OS learning and memory dashboard adapted to Hermes skills, memory stores, and learning-like sessions.",
+  "icon": "Star",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/hermes-learning",
+    "position": "after:hermes-agent-matrix"
+  },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

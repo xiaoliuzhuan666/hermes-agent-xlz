@@ -1,0 +1,13 @@
+{
+  "name": "hermes-agent-matrix",
+  "label": "Agent Matrix",
+  "description": "XLZ_OS agent workbench adapted to Hermes session sources, models, skills, cron jobs, and tool activity.",
+  "icon": "Database",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/hermes-agent-matrix",
+    "position": "after:hermes-control"
+  },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

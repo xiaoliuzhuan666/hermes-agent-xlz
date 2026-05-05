@@ -1,0 +1,13 @@
+{
+  "name": "hermes-control",
+  "label": "Control",
+  "description": "XLZ_OS-inspired Hermes control overview for runtime, sessions, tools, cron, and logs.",
+  "icon": "Activity",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/hermes-control",
+    "position": "after:analytics"
+  },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

@@ -13,6 +13,17 @@ __pycache__/
 .env.development
 .env.test
 export*
+
+# Local migration/export packages can contain real secrets, OAuth state, chat
+# memories, or service credentials. Keep them out of every Git remote.
+/hermes-openclaw-export-*.zip
+/hermes-openwebui-migration-package-*.zip
+/.openclaw/
+/.openclaw*/
+*.token
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 __pycache__/model_tools.cpython-310.pyc
 __pycache__/web_tools.cpython-310.pyc
 logs/

@@ -2,6 +2,10 @@
 
 Instructions for AI coding assistants and developers working on the hermes-agent codebase.
 
+## 文档语言
+
+后续新增或翻译的 Markdown 文档默认使用中文。只有在必须保留上游原文、代码示例、命令、API 字段、模型名、provider 名称或 contributor handle 时，才保留英文原文。
+
 ## Development Environment
 
 ```bash
