@@ -80,6 +80,14 @@ function RootRedirect() {
   return <Navigate to="/sessions" replace />;
 }
 
+function UnknownRouteFallback({ pluginsLoading }: { pluginsLoading: boolean }) {
+  if (pluginsLoading) {
+    // Render nothing during the plugin-load window — a spinner here would just flash.
+    return null;
+  }
+  return <Navigate to="/sessions" replace />;
+}
+
 const CHAT_NAV_ITEM: NavItem = {
   path: "/chat",
   labelKey: "chat",
@@ -583,18 +591,7 @@ export default function App() {
                   <Route
                     path="*"
                     element={
-                      pluginsLoading ? (
-                        <div
-                          className="flex items-center gap-2 p-4 text-sm text-muted-foreground"
-                          aria-busy="true"
-                          aria-live="polite"
-                        >
-                          <Spinner />
-                          <span>{t.common.loading}</span>
-                        </div>
-                      ) : (
-                        <Navigate to="/sessions" replace />
-                      )
+                      <UnknownRouteFallback pluginsLoading={pluginsLoading} />
                     }
                   />
                 </Routes>
