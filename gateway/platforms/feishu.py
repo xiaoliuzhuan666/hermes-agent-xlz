@@ -4320,7 +4320,7 @@ class FeishuAdapter(BasePlatformAdapter):
             request = self._build_reply_message_request(effective_reply_to, body)
             return await asyncio.to_thread(self._client.im.v1.message.reply, request)
 
-        # For topic/thread messages that fell back from reply→create, use
+        # For topic/thread messages that fell back from reply->create, use
         # thread_id as receive_id so the message lands in the topic instead of
         # the main chat.
         _thread_id = (metadata or {}).get("thread_id")
@@ -4339,9 +4339,11 @@ class FeishuAdapter(BasePlatformAdapter):
                 content=payload,
                 uuid_value=str(uuid.uuid4()),
             )
-            # Detect whether chat_id is a user open_id (DM) or a chat_id (group).
+            # Detect whether chat_id is a user open_id, union_id, or chat_id.
             if chat_id.startswith("ou_"):
                 receive_id_type = "open_id"
+            elif chat_id.startswith("on_"):
+                receive_id_type = "union_id"
             else:
                 receive_id_type = "chat_id"
             request = self._build_create_message_request(receive_id_type, body)

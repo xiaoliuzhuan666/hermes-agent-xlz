@@ -62,6 +62,26 @@ def test_custom_endpoint_anthropic_messages_builds_anthropic_wrapper():
     assert client.base_url == "https://api.minimax.io/anthropic"
 
 
+def test_explicit_custom_anthropic_messages_keeps_anthropic_base_url():
+    """Explicit custom endpoint must not rewrite /anthropic to /v1."""
+    from agent.auxiliary_client import resolve_provider_client, AnthropicAuxiliaryClient
+
+    adapter_patch, fake_client = _install_anthropic_adapter_mocks()
+    with adapter_patch:
+        client, model = resolve_provider_client(
+            "custom",
+            "mimo-v2.5-pro",
+            explicit_base_url="https://token-plan-cn.xiaomimimo.com/anthropic",
+            explicit_api_key="minimax-key",
+            api_mode="anthropic_messages",
+        )
+
+    assert isinstance(client, AnthropicAuxiliaryClient)
+    assert client.base_url == "https://token-plan-cn.xiaomimimo.com/anthropic"
+    assert client._real_client is fake_client
+    assert model == "mimo-v2.5-pro"
+
+
 def test_custom_endpoint_anthropic_messages_falls_back_when_sdk_missing():
     """Graceful degradation when anthropic SDK is unavailable."""
     from agent.auxiliary_client import _try_custom_endpoint

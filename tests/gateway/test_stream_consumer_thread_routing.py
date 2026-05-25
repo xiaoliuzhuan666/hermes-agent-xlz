@@ -227,3 +227,40 @@ class TestFeishuFallbackThreadRouting:
         )
 
         mock_client.im.v1.message.create.assert_called_once()
+
+    @pytest.mark.asyncio
+    async def test_create_uses_union_id_when_chat_id_has_on_prefix(self):
+        """Feishu union_id destinations should use receive_id_type='union_id'."""
+        from gateway.platforms.feishu import FeishuAdapter
+
+        mock_client = MagicMock()
+        mock_create_response = SimpleNamespace(
+            success=lambda: True,
+            data=SimpleNamespace(message_id="new_msg_2"),
+        )
+        mock_client.im.v1.message.create = MagicMock(return_value=mock_create_response)
+
+        adapter = MagicMock(spec=FeishuAdapter)
+        adapter._client = mock_client
+        adapter._build_create_message_body = FeishuAdapter._build_create_message_body
+        adapter._build_create_message_request = FeishuAdapter._build_create_message_request
+
+        import json
+        await FeishuAdapter._send_raw_message(
+            adapter,
+            chat_id="on_union_chat",
+            msg_type="text",
+            payload=json.dumps({"text": "hello"}),
+            reply_to=None,
+            metadata=None,
+        )
+
+        call_args = mock_client.im.v1.message.create.call_args[0][0]
+        body = getattr(call_args, "body", None) or getattr(call_args, "request_body", None)
+        assert body is not None
+        receive_id = getattr(body, "receive_id", None)
+        if receive_id is None and isinstance(body, str):
+            import json as _json
+            receive_id = _json.loads(body).get("receive_id")
+        assert receive_id == "on_union_chat"
+        assert getattr(call_args, "receive_id_type", None) == "union_id"
